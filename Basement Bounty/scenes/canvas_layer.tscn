@@ -1,0 +1,80 @@
+[gd_scene load_steps=16 format=3 uid="uid://bpyqe18cl1dj"]
+
+[ext_resource type="Script" uid="uid://b55vbwoqfjasb" path="res://scrips/canvas_layer.gd" id="1_k7gpq"]
+[ext_resource type="FontFile" uid="uid://brhtfs6vx0sq3" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_ek3oe"]
+[ext_resource type="Texture2D" uid="uid://cvan8x7o50jws" path="res://assets/sprites/coin/edited-photo.png" id="2_k7gpq"]
+[ext_resource type="Texture2D" uid="uid://bat1gf8hwu0yp" path="res://assets/sprites/coin/edited-photo (1).png" id="3_a8gye"]
+[ext_resource type="Texture2D" uid="uid://cdcwix7m11875" path="res://assets/sprites/coin/edited-photo (10).png" id="4_i58dl"]
+[ext_resource type="Texture2D" uid="uid://dqsy2ofqic2rl" path="res://assets/sprites/coin/edited-photo (11).png" id="5_5w214"]
+[ext_resource type="Texture2D" uid="uid://dl4x8u48677cy" path="res://assets/sprites/coin/edited-photo (2).png" id="6_1m5mi"]
+[ext_resource type="Texture2D" uid="uid://bjdmbnugu8cvq" path="res://assets/sprites/coin/edited-photo (3).png" id="7_xfvq4"]
+[ext_resource type="Texture2D" uid="uid://iekex0rbaei3" path="res://assets/sprites/coin/edited-photo (4).png" id="8_w4bgk"]
+[ext_resource type="Texture2D" uid="uid://cht7kfxrbrh7p" path="res://assets/sprites/coin/edited-photo (5).png" id="9_nuyhn"]
+[ext_resource type="Texture2D" uid="uid://dq51mppf2mloa" path="res://assets/sprites/coin/edited-photo (6).png" id="10_llckv"]
+[ext_resource type="Texture2D" uid="uid://dn5wjyrnuwl8x" path="res://assets/sprites/coin/edited-photo (7).png" id="11_iubfk"]
+[ext_resource type="Texture2D" uid="uid://dg6viq237mwh5" path="res://assets/sprites/coin/edited-photo (8).png" id="12_3r0ni"]
+[ext_resource type="Texture2D" uid="uid://d3ix7yt6w2qxh" path="res://assets/sprites/coin/edited-photo (9).png" id="13_fxvcf"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_s2a36"]
+frames = 12
+speed_scale = 10.0
+frame_0/texture = ExtResource("2_k7gpq")
+frame_1/texture = ExtResource("3_a8gye")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("6_1m5mi")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("7_xfvq4")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("8_w4bgk")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("9_nuyhn")
+frame_5/duration = 1.0
+frame_6/texture = ExtResource("10_llckv")
+frame_6/duration = 1.0
+frame_7/texture = ExtResource("11_iubfk")
+frame_7/duration = 1.0
+frame_8/texture = ExtResource("12_3r0ni")
+frame_8/duration = 1.0
+frame_9/texture = ExtResource("13_fxvcf")
+frame_9/duration = 1.0
+frame_10/texture = ExtResource("4_i58dl")
+frame_10/duration = 1.0
+frame_11/texture = ExtResource("5_5w214")
+frame_11/duration = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_k7gpq")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -102.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = 41.0
+grow_horizontal = 0
+pivot_offset = Vector2(-24, 24)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+texture_filter = 1
+clip_contents = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AnimatedTexture_s2a36")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.011764706, 0.011764706, 0, 1)
+theme_override_fonts/font = ExtResource("2_ek3oe")
+theme_override_font_sizes/font_size = 32
+text = "0"
