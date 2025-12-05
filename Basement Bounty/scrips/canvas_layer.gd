@@ -2,10 +2,12 @@ extends CanvasLayer
 
 @onready var label: Label = $MarginContainer/HBoxContainer/Label
 
+#handeles the coin text 
 func set_score(value:int) -> void:
 	label.text = str(value)
 	show_coin_pop("+1")
 
+#a function to add a text when picking a coin
 func show_coin_pop(text:String) ->void:
 	var pop_text = Label.new()
 	pop_text.text = text

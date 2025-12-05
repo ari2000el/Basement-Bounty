@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+#makes the bat universal, you can choose how the bat will go
 enum Axis { HORIZONTAL, VERTICAL }
 
 #basic variables
@@ -34,6 +34,7 @@ func _physics_process(delta: float) -> void:
 			diraction = 1.0
 			$AnimatedSprite2D.flip_h = false
 			
+		#makes sure the bat does not move from its path when affected by the push
 		global_position.y = start_y
 		
 	elif movement_axis == Axis.VERTICAL:
@@ -58,13 +59,10 @@ func _physics_process(delta: float) -> void:
 			if collision.get_collider() and collision.get_collider().is_in_group("player"):
 				handle_player_knockback(collision.get_collider(), collision.get_normal())
 
+# function to handle the knockback the player recieves when touching the bat
 func handle_player_knockback(player, normal):
 	var push_vector = -normal.normalized()
 	if player.has_method("apply_external_force"):
 		player.apply_external_force(push_vector * knockback_force)
 	velocity.x = SPEED * diraction
 	velocity.y = 0.0
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-#	pass
